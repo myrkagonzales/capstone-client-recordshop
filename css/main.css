@@ -58,7 +58,7 @@ main
     display: grid;
     grid-template-columns: 350px auto;
     margin-top: 15px;
-    height: calc(90vh - 15px);
+    height: auto;
 }
 
 main > .filter-box
@@ -76,8 +76,8 @@ main > .content
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     width: 100%;
-    height: 100vh;
-    overflow-y: auto;
+    height: auto;
+    overflow-y: visible;
 }
 
 main > .content-form
@@ -221,20 +221,27 @@ main > .content-form .cart-item
 }
 
 /* stack the filters above the products on smaller screens */
-@media (max-width: 168px)
-{
-    main
-    {
+@media (max-width: 168px) {
+    main {
         grid-template-columns: 1fr;
-        height:auto;
+        height: auto;
     }
-    main > .filter-box
-    {
+
+    main > .filter-box {
         width: 100%;
     }
-    main > .content
-    {
+
+    main > .content {
         height: auto;
     }
 }
+    /* center */
+
+    footer
+    {
+        text-align: center;
+        padding: 15px;
+        margin-top: 15px
+    }
+
 
