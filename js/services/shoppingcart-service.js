@@ -32,6 +32,24 @@ class ShoppingCartService {
             })
     }
 
+    removeFromCart(productId, quantity) {
+        const url = `${config.baseUrl}/cart/products/${productId}`;
+
+        axios.put(url, {
+            quantity: quantity - 1
+        })
+            .then(response => {
+                this.setCart(response.data);
+                this.updateCartDisplay();
+                this.loadCartPage();
+            })
+            .catch(error => {
+                templateBuilder.append("error", {
+                    error: "Removing product from cart failed."
+                }, "errors");
+                });
+    }
+
     setCart(data) {
         this.cart = {
             items: [],
@@ -172,6 +190,14 @@ class ShoppingCartService {
         const lineTotalDiv = document.createElement("div");
         lineTotalDiv.innerText = `Line Total: $${lineTotal.toFixed(2)}`;
         outerDiv.appendChild(lineTotalDiv);
+
+        const removeButton = document.createElement("button");
+        removeButton.classList.add("btn", "btn-danger");
+        removeButton.innerText = "Remove";
+        removeButton.addEventListener("click", () => {
+            this.removeFromCart(item.product.productId, item.quantity);
+        });
+        outerDiv.appendChild(removeButton);
 
         parent.appendChild(outerDiv);
     }
