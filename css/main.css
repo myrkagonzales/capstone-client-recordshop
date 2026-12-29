@@ -24,6 +24,7 @@ header div{
 }
 
 header #links
+header .links
 {
     gap: 20px;
     justify-content: flex-start;
