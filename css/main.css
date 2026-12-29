@@ -208,7 +208,7 @@ main > .content-form .cart-item
     pointer-events: none;
 }
 #errors > div{
-    width: 100%
+    width: 100%;
     /* fix: keep the alert's close button clickable */
     pointer-events: auto;
 }
