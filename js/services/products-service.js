@@ -96,6 +96,8 @@ class ProductService {
                  let data = {};
                  data.products = response.data;
 
+                 data.products.sort((a,b) => Number(b.featured) - Number(a.featured));
+
                  data.products.forEach(product => {
                      console.log(product)
 
