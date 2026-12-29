@@ -12,7 +12,7 @@ class ProfileService
              })
              .catch(error => {
                  const data = {
-                     error: "Load profile failed."
+                     error: "Loading profile failed."
                  };
 
                  templateBuilder.append("error", data, "errors")
