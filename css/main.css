@@ -23,7 +23,7 @@ header div{
     align-items: flex-end;
 }
 
-header #links
+header #links,
 header .links
 {
     gap: 20px;
