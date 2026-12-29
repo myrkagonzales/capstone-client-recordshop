@@ -105,6 +105,15 @@ class ShoppingCartService {
             const emptyDiv = document.createElement("p");
             emptyDiv.innerText = "Your cart is empty.";
             contentDiv.appendChild(emptyDiv);
+
+            const shoppingLink = document.createElement("a");
+            shoppingLink.href = "#"
+            shoppingLink.innerText = "Continue Shopping";
+            shoppingLink.addEventListener("click", (event) => {
+                event.preventDefault();
+                loadHome();
+            });
+            contentDiv.appendChild(shoppingLink);
         }
 
         // let parent = document.getElementById("cart-item-list");
