@@ -217,5 +217,24 @@ main > .content-form .cart-item
 .alert
 {
     margin-bottom: 2px !important;
+
+}
+
+/* stack the filters above the products on smaller screens */
+@media (max-width: 168px)
+{
+    main
+    {
+        grid-template-columns: 1fr;
+        height:auto;
+    }
+    main > .filter-box
+    {
+        width: 100%;
+    }
+    main > .content
+    {
+        height: auto;
+    }
 }
 
