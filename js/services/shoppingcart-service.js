@@ -17,6 +17,10 @@ class ShoppingCartService {
 
                 this.updateCartDisplay()
 
+                templateBuilder.append("success", {
+                    message: "Added to your cart!"
+                }, "errors");
+
             })
             .catch(error => {
 
@@ -161,7 +165,7 @@ class ShoppingCartService {
         parent.appendChild(outerDiv);
     }
     clearCart()
-    
+
     {
 
         const url = `${config.baseUrl}/cart`;
