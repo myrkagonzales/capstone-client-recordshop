@@ -88,12 +88,14 @@ class ShoppingCartService {
         h1.innerText = "Cart";
         cartHeader.appendChild(h1);
 
-        const button = document.createElement("button");
-        button.classList.add("btn")
-        button.classList.add("btn-danger")
-        button.innerText = "Clear";
-        button.addEventListener("click", () => this.clearCart());
-        cartHeader.appendChild(button)
+        if (this.cart.items.length > 0) {
+            const button = document.createElement("button");
+            button.classList.add("btn")
+            button.classList.add("btn-danger")
+            button.innerText = "Clear";
+            button.addEventListener("click", () => this.clearCart());
+            cartHeader.appendChild(button)
+        }
 
         contentDiv.appendChild(cartHeader)
         main.appendChild(contentDiv);
