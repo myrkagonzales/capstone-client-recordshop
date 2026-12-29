@@ -3,12 +3,11 @@ let cartService;
 class ShoppingCartService {
 
     cart = {
-        items:[],
-        total:0
+        items: [],
+        total: 0
     };
 
-    addToCart(productId)
-    {
+    addToCart(productId) {
         const url = `${config.baseUrl}/cart/products/${productId}`;
         // const headers = userService.getHeaders();
 
@@ -29,8 +28,7 @@ class ShoppingCartService {
             })
     }
 
-    setCart(data)
-    {
+    setCart(data) {
         this.cart = {
             items: [],
             total: 0
@@ -43,8 +41,7 @@ class ShoppingCartService {
         }
     }
 
-    loadCart()
-    {
+    loadCart() {
 
         const url = `${config.baseUrl}/cart`;
 
@@ -66,15 +63,14 @@ class ShoppingCartService {
 
     }
 
-    loadCartPage()
-    {
+    loadCartPage() {
         // templateBuilder.build("cart", this.cart, "main");
 
         const main = document.getElementById("main")
         main.innerHTML = "";
 
         let div = document.createElement("div");
-        div.classList="filter-box";
+        div.classList = "filter-box";
         main.appendChild(div);
 
         const contentDiv = document.createElement("div")
@@ -98,14 +94,26 @@ class ShoppingCartService {
         contentDiv.appendChild(cartHeader)
         main.appendChild(contentDiv);
 
+        // Myrka's add message when the cart has no items
+        if (this.cart.items.length === 0) {
+            const emptyDiv = document.createElement("p");
+            emptyDiv.innerText = "Your cart is empty.";
+            contentDiv.appendChild(emptyDiv);
+        }
+
         // let parent = document.getElementById("cart-item-list");
         this.cart.items.forEach(item => {
             this.buildItem(item, contentDiv)
         });
+
+        // MYRKA'S ADD: display the cart total using the existing .cart-total CSS class
+        const totalDiv = document.createElement("h3");
+        totalDiv.classList.add("cart-total");
+        totalDiv.innerText = `Total: $${Number(this.cart.total || 0).toFixed(2)}`;
+        contentDiv.appendChild(totalDiv);
     }
 
-    buildItem(item, parent)
-    {
+    buildItem(item, parent) {
         let outerDiv = document.createElement("div");
         outerDiv.classList.add("cart-item");
 
@@ -137,11 +145,23 @@ class ShoppingCartService {
         quantityDiv.innerText = `Quantity: ${item.quantity}`;
         outerDiv.appendChild(quantityDiv)
 
+        // MYRKA'S ADD: show the crate deal discount if this item has discount percent > 0
+        const discountPercent = Number(item.discountPercent || 0);
+        if (discountPercent > 0) {
+            const discountDiv = document.createElement("div");
+            discountDiv.innerText = `Discount: ${Math.round(discountPercent * 100)}% off (Crate Deal)`;
+            outerDiv.appendChild(discountDiv);
+        }
+        // MYRKA'S ADD: show the discounted line total returned by the API
+        const lineTotal = Number(item.lineTotal ?? (item.product.price * item.quantity));
+        const lineTotalDiv = document.createElement("div");
+        lineTotalDiv.innerText = `Line Total: $${lineTotal.toFixed(2)}`;
+        outerDiv.appendChild(lineTotalDiv);
 
         parent.appendChild(outerDiv);
     }
-
     clearCart()
+    
     {
 
         const url = `${config.baseUrl}/cart`;
