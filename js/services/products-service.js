@@ -85,6 +85,38 @@ class ProductService {
     clearSubcategoryFilter()
     {
         this.filter.subCategory = undefined;
+
+        // Loads the selected product so the customer can view its full details
+        getProductDetails(productId)
+        {
+            const url = `${config.baseUrl}/products/${productId}`;
+
+            axios.get(url)
+                .then(response => {
+                    const product = response.data;
+
+                    // Use the placeholder if the product cover isn't in our image list
+                    if (!this.hasPhoto(product.imageUrl))
+                    {
+                        product.imageUrl = "no-image.jpg";
+                    }
+
+                    // Display the product details in the main section
+                    templateBuilder.build(
+                        "product-detail",
+                        product,
+                        "main",
+                        this.enableButtons
+                    );
+                })
+                .catch(error => {
+                    console.log(error);
+
+                    templateBuilder.append("error", {
+                        error: "Loading product details failed."
+                    }, "errors");
+                });
+        }
     }
 
     search()
