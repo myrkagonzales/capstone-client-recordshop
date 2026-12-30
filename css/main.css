@@ -171,6 +171,17 @@ main > .content-form .cart-item
     font-weight: 900;
     color: #D95735;
 }
+/* keep album titles in the same warm color as the storefront. */
+.product h4 a
+{
+    color: #30251F;
+    text-decoration: none;
+}
+
+.product h4 a:hover
+{
+    color: #168C8C;
+}
 
 .modal-body img
 {
