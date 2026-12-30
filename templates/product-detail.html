@@ -1,0 +1,49 @@
+
+
+<!--gives customers a closer look at a product before adding it to their cart -->
+
+<div class="filter-box">
+    <button class="btn btn-outline-secondary" onclick="loadHome()">
+        ← Back to Store
+    </button>
+</div>
+
+<div class="content-form product-detail">
+    <div class="row g-4 align-items-start">
+
+        <div class="col-md-5">
+            <img
+                    class="img-fluid"
+                    style="max-width: 100%; max-height: 420px; object-fit: contain;"
+                    src="./images/products/{{imageUrl}}"
+                    alt="{{name}}"
+            >
+        </div>
+
+        <div class="col-md-7">
+            <h1>{{name}}</h1>
+
+            <h2>${{price}}</h2>
+
+            <p>{{description}}</p>
+
+            <p>
+                <strong>Genre:</strong> {{subCategory}}
+            </p>
+
+            <p>
+                <strong>Available stock:</strong> {{stock}}
+            </p>
+
+            <div class="add-button">
+                <button
+                        class="btn btn-success"
+                        onclick="cartService.addToCart(Number('{{productId}}'))"
+                >
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
