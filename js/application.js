@@ -30,7 +30,13 @@ function showImageDetailForm(product, imageUrl)
 
 function loadHome()
 {
-    templateBuilder.build('home',{},'main')
+    // Clear the filters so Home always shows the full store.
+    productService.clearCategoryFilter();
+    productService.clearMinPriceFilter();
+    productService.clearMaxPriceFilter();
+    productService.clearSubcategoryFilter();
+
+    templateBuilder.build('home',{},'main');
 
     productService.search();
     categoryService.getAllCategories(loadCategories);

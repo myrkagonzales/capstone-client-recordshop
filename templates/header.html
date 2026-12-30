@@ -2,7 +2,7 @@
 {{#loggedin}}
 <div id="links">
     <img src="/images/logo.svg" alt="OTRO ROLLO! logo">
-    <a href="#" onclick="loadHome()">Home</a>
+    <a href="#" onclick="loadHome(); return false;">Home</a>
     <a href="#" onclick="editProfile()">Profile</a>
     <a href="#" onclick="showCart()">View Cart</a>
 </div>
@@ -18,7 +18,7 @@
 {{#loggedout}}
 <div class="links">
     <img src="/images/logo.svg" alt="OTRO ROLLO! logo">
-    <a href="#" onclick="loadHome()">Home</a>
+    <a href="#" onclick="loadHome(); return false;">Home</a>
 </div>
 
 <div>
