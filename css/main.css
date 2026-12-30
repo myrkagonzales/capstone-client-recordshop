@@ -1,3 +1,11 @@
+
+/* warm sandy background for the vintage storefront */
+body
+{
+    background-color: #E9CBAB;
+    color: #30251F;
+}
+
 header
 {
     display: flex;
@@ -9,7 +17,8 @@ header
     padding: 5px 15px;
     border-bottom: solid 1px #333;
     box-shadow: 5px 2px #444;
-    background: linear-gradient(135deg, #ead19b, #fcd056);
+    /*a warm sunset gradient inspired by 70's record-store artwork*/
+    background: linear-gradient(135deg, #E6A23C, #D95735);
 }
 
 header img
@@ -31,10 +40,15 @@ header .links
     align-items: flex-end;
     padding-right: 20px;
 }
-
+/*keep navigation readable against the colorful sunset header */
 header a
 {
-    color: #8B4513;
+    color: #30251F;
+    text-decoration: none;
+}
+header a:hover
+{
+    color: #168C8C
 }
 
 header .cart
@@ -118,7 +132,7 @@ main > .content-form .cart-item
     margin: 10px 0;
     color: maroon;
 }
-
+/* give each album a soft marigold display background*/
 .product
 {
     display: flex;
@@ -126,7 +140,9 @@ main > .content-form .cart-item
 
     justify-content: space-between;
     /*width: 30%;*/
-    border: solid 1px #ccc;
+    border: solid 1px #C77C45;
+    background-color: #F2D6A2;
+    color: #30251F;
     padding: 5px;
     border-radius: 5px;
     margin: 5px;
@@ -149,11 +165,11 @@ main > .content-form .cart-item
     cursor: pointer;
     border: solid 1px #ccc;
 }
-
+/*use a warm burnt orange to make prodcut prices stand out */
 .product .price
 {
     font-weight: 900;
-    color: #9d4edd;
+    color: #D95735;
 }
 
 .modal-body img
@@ -165,11 +181,17 @@ main > .content-form .cart-item
 {
     display: flex;
 }
-
+/* bring a pop of turquoise into the shopping buttons */
 .product > .add-button .btn
 {
-    background-color: #8B4513;
-    border-color: #8B4513;
+    background-color: #168C8C;
+    border-color: #168C8C;
+    color: #FFFFFF;
+}
+.product > .add-button .btn:hover
+{
+    background-color: #126F70;
+    border-color: #126F70;
 }
 
 .visible
