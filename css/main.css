@@ -131,15 +131,21 @@ main > .content-form .cart-item
     border-radius: 5px;
     margin: 5px;
 }
-.product  .photo
+.product  .photo >
 {
     display: flex;
     justify-content: space-between;
     padding: 0 10px 10px 10px;
 }
-.product  .photo > img
+/* give the linked album cover the same space as before */
+.product .photo > a
 {
-    width: 33%;
+    width: 65%;
+    display: block;
+}
+.product  .photo > a > img
+{
+    width: 100%;
     cursor: pointer;
     border: solid 1px #ccc;
 }
