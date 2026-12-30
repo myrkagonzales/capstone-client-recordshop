@@ -1,0 +1,36 @@
+<!-- confirms that the customer's order was successfully placed -->
+<div class="filter-box">
+    <button class="btn btn-outline-secondary" onclick="loadHome()">
+        ← Back to Store
+    </button>
+</div>
+
+<div class="content-form">
+    <h1>Thank you for your order!</h1>
+
+    <p>Your OTRO ROLLO! order has been placed successfully.</p>
+
+    <h3>Order Details</h3>
+
+    <p><strong>Order Number:</strong> #{{orderId}}</p>
+    <p><strong>Date:</strong> {{date}}</p>
+
+    <h4>Shipping Address</h4>
+    <p>{{address}}</p>
+    <p>{{city}}, {{state}} {{zip}}</p>
+
+    <h4>Items Purchased</h4>
+
+    {{#lineItems}}
+    <div class="cart-item">
+        <p><strong>Product ID:</strong> {{productId}}</p>
+        <p><strong>Quantity:</strong> {{quantity}}</p>
+        <p><strong>Price:</strong> ${{salesPrice}}</p>
+        <p><strong>Discount:</strong> ${{discount}}</p>
+    </div>
+    {{/lineItems}}
+
+    <button class="btn btn-success" onclick="loadHome()">
+        Continue Shopping
+    </button>
+</div>
