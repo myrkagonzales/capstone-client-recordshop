@@ -144,6 +144,18 @@ class ShoppingCartService {
         totalDiv.classList.add("cart-total");
         totalDiv.innerText = `Total: $${Number(this.cart.total || 0).toFixed(2)}`;
         contentDiv.appendChild(totalDiv);
+
+        // let the customer place an order after reviewing their cart
+        if (this.cart.items.length > 0 ) {
+            const checkoutButton = document.createElement("button");
+            checkoutButton.classList.add("btn", "btn-success");
+            checkoutButton.innerText = "Proceed to Checkout";
+
+            checkoutButton.addEventListener("click", () => {
+                this.checkout();
+            });
+            contentDiv.appendChild(checkoutButton);
+        }
     }
 
     buildItem(item, parent) {
@@ -200,6 +212,32 @@ class ShoppingCartService {
         outerDiv.appendChild(removeButton);
 
         parent.appendChild(outerDiv);
+    }
+    // sends the customer's cart to the backend to create an order
+    checkout()
+
+    {
+        const url = `${config.baseUrl}/orders`;
+
+        axios.post(url, {})
+            .then(response => {
+                // backend clears the cart after successfully creating the order
+            this.cart = {
+                items: [],
+                total: 0
+    };
+            this.updateCartDisplay();
+
+            // show the order  confirmation returned by the backend
+    templateBuilder.build("order-confirmation", response.data, "main");
+})
+    .catch(error => {
+        console.log(error);
+
+        templateBuilder.append("error", {
+            error: "Checkout failed. Please check your cart and try again."
+        }, "errors");
+});
     }
     clearCart()
 
